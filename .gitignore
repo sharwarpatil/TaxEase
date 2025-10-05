@@ -1,0 +1,19 @@
+# Node.js
+node_modules/
+dist/
+
+# Python
+backend/venv/
+backend/__pycache__/
+*.pyc
+backend/.env
+
+# Uploads
+backend/uploads/
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log

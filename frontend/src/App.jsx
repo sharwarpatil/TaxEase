@@ -545,6 +545,7 @@ import { IncomeSourcesPage } from './components/forms/IncomeSourcesPage';
 import { DeductionsPage } from './components/forms/DeductionsPage';
 import { TaxSummaryPage } from './components/forms/TaxSummaryPage';
 import { EFilePage } from './components/forms/EFilePage';
+import { DocumentUpload } from './components/documents/DocumentUpload';
 
 // Chatbot Components
 import { TaxChatbot } from './components/chatbot/TaxChatbot';
@@ -553,11 +554,16 @@ import { ChatbotButton } from './components/chatbot/ChatbotButton';
 // Utils
 import { calculateMockTax } from './utils/taxCalculator';
 
+// REMOVE THESE TWO LINES - THEY WERE THE PROBLEM:
+// const [currentPage, setCurrentPage] = useState('documents');
+// const [documentsUploaded, setDocumentsUploaded] = useState(false);
+
 function App() {
     const [isLoggedIn, setLoggedIn] = useState(false);
-    const [currentPage, setCurrentPage] = useState('dashboard');
+    const [currentPage, setCurrentPage] = useState('documents');
     const [taxSummary, setTaxSummary] = useState(null);
     const [isLoading, setIsLoading] = useState(false);
+    const [documentsUploaded, setDocumentsUploaded] = useState(false);
     
     // State for AI Features
     const [taxAdvice, setTaxAdvice] = useState('');
@@ -567,33 +573,35 @@ function App() {
     
     // State for Chatbot
     const [isChatbotOpen, setIsChatbotOpen] = useState(false);
-
+    
     const [formData, setFormData] = useState({
         personal: {
-            firstName: 'John',
-            lastName: 'Doe',
-            gender: 'Male',
+            firstName: '',
+            lastName: '',
+            gender: '',
             pan: '',
             dob: '',
-            fatherName: 'Richard Doe',
-            aadhaar: '1234 5678 9012',
-            email: 'john.doe@example.com',
-            mobile: '9876543210',
-            address: '123 Main St, Anytown',
+            fatherName: '',
+            aadhaar: '',
+            email: '',
+            mobile: '',
+            address: '',
             panVerified: false
         },
         income: {
-            grossSalary: 750000,
-            allowances: 50000,
-            perquisites: 25000,
+            grossSalary: 0,
+            allowances: 0,
+            perquisites: 0,
             profitsInLieu: 0,
-            otherIncome: 15000,
+            otherIncome: 0,
         },
         deductions: {
-            section80C: 100000,
-            section80D: 20000,
-            section80G: 5000,
-            section80TTA: 8000
+            section80C: 0,
+            section80D: 0,
+            section80G: 0,
+            section80TTA: 0,
+            hra: 0,
+            nps: 0
         }
     });
 
@@ -602,16 +610,15 @@ function App() {
         setAdviceLoading(true);
         setTaxAdvice('');
         
-        // Simulate network delay
         setTimeout(() => {
             const adviceText = `
 Here are a few potential tax-saving options based on your profile:
 
-* **Maximize 80C:** You've invested ₹1,00,000 in 80C. You can still invest ₹50,000 more to reach the full ₹1,50,000 limit. Consider options like ELSS or a 5-year tax-saving FD.
+* **Maximize 80C:** You've invested ₹${formData.deductions.section80C.toLocaleString()} in 80C. You can still invest ₹${(150000 - formData.deductions.section80C).toLocaleString()} more to reach the full ₹1,50,000 limit.
 
-* **Health Insurance (Section 80D):** You can claim up to ₹25,000 for premiums paid for yourself, spouse, and children. You've currently claimed ₹20,000.
+* **Health Insurance (Section 80D):** You can claim up to ₹25,000 for premiums paid for yourself, spouse, and children.
 
-* **National Pension System (NPS):** You can claim an additional deduction of up to ₹50,000 under Section 80CCD(1B) by investing in NPS, over and above the 80C limit.
+* **National Pension System (NPS):** You can claim an additional deduction of up to ₹50,000 under Section 80CCD(1B) by investing in NPS.
 
 _Disclaimer: This is AI-generated advice and not a substitute for professional financial guidance._`;
             setTaxAdvice(adviceText);
@@ -624,20 +631,19 @@ _Disclaimer: This is AI-generated advice and not a substitute for professional f
         setExplanationLoading(true);
         setSummaryExplanation('');
         
-        // Simulate network delay
         setTimeout(() => {
             const explanationText = `
 Of course! Here's a simple breakdown of your tax summary:
 
-* **Total Income:** This is your gross income for the year (₹8,25,000) minus a standard deduction of ₹50,000, which comes to ₹7,75,000.
+* **Total Income:** This is your gross income for the year minus a standard deduction of ₹50,000.
 
-* **Total Deductions:** This is the total amount of your eligible investments and expenses (₹1,33,000) that reduce your taxable income.
+* **Total Deductions:** This is the total amount of your eligible investments and expenses that reduce your taxable income.
 
-* **Taxable Income:** This is the amount your tax is actually calculated on. For you, it's ₹6,42,000.
+* **Taxable Income:** This is the amount your tax is actually calculated on.
 
 * **Total Tax Liability:** This is the final tax amount you owe the government, including cess.
 
-* **Net Tax Payable:** After deducting the tax already paid via TDS (₹75,000), this is the remaining amount you still need to pay.`;
+* **Net Tax Payable:** After deducting the tax already paid via TDS, this is the remaining amount you still need to pay.`;
             setSummaryExplanation(explanationText);
             setExplanationLoading(false);
         }, 1500);
@@ -649,7 +655,6 @@ Of course! Here's a simple breakdown of your tax summary:
             setIsLoading(true);
             setCurrentPage('summary');
             
-            // Simulate network delay for calculation
             setTimeout(() => {
                 const summaryData = calculateMockTax(formData);
                 setTaxSummary(summaryData);
@@ -662,17 +667,36 @@ Of course! Here's a simple breakdown of your tax summary:
     
     const handleFileReturn = () => {
         console.log("Filing return with data:", formData);
-        // This is a mock action, no data is sent.
     };
 
     const handleLogout = () => {
         setLoggedIn(false);
-        setCurrentPage('dashboard');
+        setCurrentPage('documents');
+        setDocumentsUploaded(false);
+    };
+
+    const handleDocumentComplete = (hasUploaded) => {
+        setDocumentsUploaded(hasUploaded);
+        if (hasUploaded) {
+            setCurrentPage('dashboard');
+        } else {
+            setCurrentPage('pan-verification');
+        }
     };
 
     // --- Page Rendering ---
     const renderPage = () => {
         switch (currentPage) {
+            case 'documents':
+                return (
+                    <DocumentUpload 
+                        formData={formData} 
+                        setFormData={setFormData}
+                        onComplete={handleDocumentComplete}
+                        onSkip={() => handleDocumentComplete(false)}
+                    />
+                );
+            
             case 'dashboard':
                 return <Dashboard setCurrentPage={setCurrentPage} formData={formData} />;
             

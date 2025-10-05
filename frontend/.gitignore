@@ -1,3 +1,33 @@
+# # Logs
+# logs
+# *.log
+# npm-debug.log*
+# yarn-debug.log*
+# yarn-error.log*
+# pnpm-debug.log*
+# lerna-debug.log*
+
+# node_modules
+# dist
+# dist-ssr
+# *.local
+
+# # Editor directories and files
+# .vscode/*
+# !.vscode/extensions.json
+# .idea
+# .DS_Store
+# *.suo
+# *.ntvs*
+# *.njsproj
+# *.sln
+# *.sw?
+
+
+# ============================================
+# FRONTEND (Node.js / React / Vite)
+# ============================================
+
 # Logs
 logs
 *.log
@@ -7,9 +37,15 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Dependencies
 node_modules
+frontend/node_modules/
+
+# Build outputs
 dist
 dist-ssr
+frontend/dist/
+frontend/.vite/
 *.local
 
 # Editor directories and files
@@ -22,3 +58,195 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# ============================================
+# BACKEND (Python / Flask)
+# ============================================
+
+# Python virtual environment
+backend/venv/
+backend/env/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Python cache
+backend/__pycache__/
+backend/*.pyc
+backend/*.pyo
+backend/*.pyd
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Python distribution / packaging
+backend/.Python
+backend/build/
+backend/develop-eggs/
+backend/downloads/
+backend/eggs/
+backend/.eggs/
+backend/lib/
+backend/lib64/
+backend/parts/
+backend/sdist/
+backend/var/
+backend/wheels/
+backend/pip-wheel-metadata/
+backend/share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Unit test / coverage
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# ============================================
+# UPLOADS & GENERATED FILES
+# ============================================
+
+# Uploaded documents (but keep folder structure)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Generated PDFs
+Sample_Form16.pdf
+test_form16.pdf
+Form16_*.pdf
+
+# Test files
+test_*.txt
+test_*.py
+dummy_*.pdf
+
+# ============================================
+# ENVIRONMENT & CREDENTIALS
+# ============================================
+
+# Environment variables
+.env
+.env.*
+.env.local
+.env.production
+*.env
+backend/.env
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# MongoDB
+mongodb-data/
+
+# ============================================
+# OS SPECIFIC
+# ============================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# ============================================
+# IDE / EDITOR
+# ============================================
+
+# VSCode
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# PyCharm
+.idea/
+*.iml
+*.iws
+out/
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# ============================================
+# DOCUMENTATION
+# ============================================
+
+# Sphinx documentation
+docs/_build/
+docs/_static/
+docs/_templates/
+
+# MkDocs
+site/
+
+# ============================================
+# MISC
+# ============================================
+
+# Backup files
+*.bak
+*.swp
+*.swo
+*~.nib
+*.orig
+
+# Compressed files
+*.zip
+*.tar.gz
+*.rar
+
+# Local configuration
+config.local.js
+config.local.py
