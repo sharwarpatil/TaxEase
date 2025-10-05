@@ -527,6 +527,7 @@
 // src/App.jsx - Complete with Chatbot Integration
 // ============================================
 import { useState } from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import './App.css';
 
 // Layout Components
@@ -553,6 +554,11 @@ import { ChatbotButton } from './components/chatbot/ChatbotButton';
 // Utils
 import { calculateMockTax } from './utils/taxCalculator';
 
+// dashboard
+import Home from './pages/Home';
+
+// new inputs page
+import FilingDashboard from './pages/FilingDashboard';
 function App() {
     const [isLoggedIn, setLoggedIn] = useState(false);
     const [currentPage, setCurrentPage] = useState('dashboard');
@@ -745,27 +751,57 @@ Of course! Here's a simple breakdown of your tax summary:
         }
     };
 
-    // --- Main Render ---
-    if (!isLoggedIn) {
-        return <LoginPage setLoggedIn={setLoggedIn} />;
-    }
+    // // --- Main Render ---
+    // if (!isLoggedIn) {
+    //     return <LoginPage setLoggedIn={setLoggedIn} />;
+    // }
 
-    return (
-        <div className="min-h-screen bg-gray-100 font-sans">
-            <Header onLogout={handleLogout} />
-            <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
-                {renderPage()}
-            </main>
+    // return (
+    //     <div className="min-h-screen bg-gray-100 font-sans">
+    //         <Header onLogout={handleLogout} />
+    //         <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    //             {renderPage()}
+    //         </main>
             
-            {/* Chatbot Components */}
-            <ChatbotButton onClick={() => setIsChatbotOpen(true)} />
-            <TaxChatbot 
-                isOpen={isChatbotOpen} 
-                onClose={() => setIsChatbotOpen(false)}
-                formData={formData}
-            />
-        </div>
+    //         {/* Chatbot Components */}
+    //         <ChatbotButton onClick={() => setIsChatbotOpen(true)} />
+    //         <TaxChatbot 
+    //             isOpen={isChatbotOpen} 
+    //             onClose={() => setIsChatbotOpen(false)}
+    //             formData={formData}
+    //         />
+    //     </div>
+    // );
+
+   return (
+        <BrowserRouter>
+            <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/filing" element={<FilingDashboard />} />
+                <Route path="/dashboard" element={
+                    !isLoggedIn ? (
+                        <LoginPage setLoggedIn={setLoggedIn} />
+                    ) : (
+                        <div className="min-h-screen bg-gray-100 font-sans">
+                            <Header onLogout={handleLogout} />
+                            <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                                {renderPage()}
+                            </main>
+                            
+                            {/* Chatbot Components */}
+                            <ChatbotButton onClick={() => setIsChatbotOpen(true)} />
+                            <TaxChatbot 
+                                isOpen={isChatbotOpen} 
+                                onClose={() => setIsChatbotOpen(false)}
+                                formData={formData}
+                            />
+                        </div>
+                    )
+                } />
+            </Routes>
+        </BrowserRouter>
     );
+
 }
 
 export default App;
