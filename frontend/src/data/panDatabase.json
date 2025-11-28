@@ -1,0 +1,102 @@
+{
+  "ABCDE1234F": {
+    "firstName": "Meetali",
+    "middleName": "D",
+    "lastName": "Neve",
+    "dateOfBirth": "27/01/2001",
+    "fatherName": "D Neve",
+    "aadhaar": "1234 5678 9012",
+    "mobile": "9876543210",
+    "email": "meetali.neve@gmail.com",
+    "address": {
+      "flat": "B-204",
+      "premise": "Braymond",
+      "road": "Cadbury Road",
+      "locality": "Koramangala 4th Block",
+      "pincode": "400600",
+      "city": "Mumbai",
+      "state": "MAHARASHTRA",
+      "country": "INDIA"
+    }
+  },
+  "FGHIJ5678K": {
+    "firstName": "Ketaki",
+    "middleName": "C",
+    "lastName": "Mahajan",
+    "dateOfBirth": "17/10/2003",
+    "fatherName": "C Mahajan",
+    "aadhaar": "2345 6789 0123",
+    "mobile": "9800695811",
+    "email": "ketaki.mahajan@gmail.com",
+    "address": {
+      "flat": "D4",
+      "premise": "Neelkanth Greens",
+      "road": "FC Road",
+      "locality": "Shivaji Nagar",
+      "pincode": "400620",
+      "city": "Pune",
+      "state": "MAHARASHTRA",
+      "country": "INDIA"
+    }
+  },
+  "KLMNO9012P": {
+    "firstName": "Amit",
+    "middleName": "Singh",
+    "lastName": "Verma",
+    "dateOfBirth": "10/11/1988",
+    "fatherName": "Rakesh Singh Verma",
+    "aadhaar": "3456 7890 1234",
+    "mobile": "9988776655",
+    "email": "amit.verma@example.com",
+    "address": {
+      "flat": "12A",
+      "premise": "Royal Enclave",
+      "road": "Ashok Marg",
+      "locality": "Lajpat Nagar",
+      "pincode": "110024",
+      "city": "New Delhi",
+      "state": "DELHI",
+      "country": "INDIA"
+    }
+  },
+  "PQRST3456U": {
+    "firstName": "Sneha",
+    "middleName": "",
+    "lastName": "Reddy",
+    "dateOfBirth": "05/06/1995",
+    "fatherName": "Venkat Reddy",
+    "aadhaar": "4567 8901 2345",
+    "mobile": "9876543211",
+    "email": "sneha.reddy@example.com",
+    "address": {
+      "flat": "2B",
+      "premise": "Tech Park Residency",
+      "road": "Gachibowli Main Road",
+      "locality": "Gachibowli",
+      "pincode": "500032",
+      "city": "Hyderabad",
+      "state": "TELANGANA",
+      "country": "INDIA"
+    }
+  },
+  "UVWXY6789Z": {
+    "firstName": "Arjun",
+    "middleName": "Prakash",
+    "lastName": "Nair",
+    "dateOfBirth": "18/12/1991",
+    "fatherName": "Prakash Nair",
+    "aadhaar": "5678 9012 3456",
+    "mobile": "9123456780",
+    "email": "arjun.nair@example.com",
+    "address": {
+      "flat": "701",
+      "premise": "Lakeside Towers",
+      "road": "Marine Drive",
+      "locality": "Nariman Point",
+      "pincode": "400021",
+      "city": "Mumbai",
+      "state": "MAHARASHTRA",
+      "country": "INDIA"
+    }
+  }
+}
